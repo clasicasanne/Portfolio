@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrystel Anne Clasicas — Event Portfolio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0d0c;
+    --cream: #f5f0e8;
+    --gold: #b89b6a;
+    --gold-light: #d4b98a;
+    --warm-gray: #8a8279;
+    --charcoal: #2a2825;
+    --off-white: #faf8f4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--off-white);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem 4rem;
+    mix-blend-mode: normal;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245,240,232,0.96);
+    backdrop-filter: blur(8px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(184,155,106,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.4rem; }
+  .nav-links a {
+    font-size: 0.68rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--warm-gray);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    background: var(--charcoal);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 5rem 4rem 4rem;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(184,155,106,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; font-weight: 400; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.9s 0.3s forwards;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.08;
+    color: var(--cream); letter-spacing: -0.01em;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--gold-light); }
+  .hero-title {
+    margin-top: 1.6rem;
+    font-size: 0.75rem; font-weight: 300; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--warm-gray);
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-divider {
+    width: 48px; height: 1px; background: var(--gold);
+    margin: 2rem 0;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 300; font-style: italic;
+    color: rgba(245,240,232,0.65); line-height: 1.7; max-width: 340px;
+    opacity: 0; animation: fadeUp 0.9s 1.1s forwards;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem 4rem 4rem;
+    position: relative;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem; margin-bottom: 4rem;
+    opacity: 0; animation: fadeUp 0.9s 1.2s forwards;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; line-height: 1;
+    color: var(--charcoal);
+  }
+  .stat-label {
+    font-size: 0.6rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--warm-gray);
+    margin-top: 0.4rem;
+  }
+  .hero-expertise {
+    opacity: 0; animation: fadeUp 0.9s 1.4s forwards;
+  }
+  .expertise-title {
+    font-size: 0.6rem; font-weight: 400; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .expertise-list { list-style: none; }
+  .expertise-list li {
+    font-size: 0.82rem; font-weight: 300; color: var(--charcoal);
+    padding: 0.55rem 0; border-bottom: 1px solid rgba(184,155,106,0.18);
+    display: flex; align-items: center; gap: 0.8rem; letter-spacing: 0.04em;
+  }
+  .expertise-list li::before {
+    content: ''; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0;
+  }
+
+  .hero-corner {
+    position: absolute; bottom: 2.5rem; right: 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: rgba(184,155,106,0.12);
+    line-height: 1; pointer-events: none; user-select: none;
+    letter-spacing: -0.04em;
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.6rem; font-weight: 400; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+    font-weight: 300; line-height: 1.15; color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-heading em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    font-size: 0.8rem; font-weight: 300; color: var(--warm-gray);
+    letter-spacing: 0.06em; line-height: 1.9; max-width: 520px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .about .section-heading { color: var(--cream); }
+  .about .section-label { color: var(--gold); }
+  .about .section-sub { color: rgba(245,240,232,0.6); max-width: 100%; }
+  .about-body {
+    font-size: 0.82rem; font-weight: 300; line-height: 1.95;
+    color: rgba(245,240,232,0.75); margin-top: 1.5rem;
+  }
+
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .pillar {
+    padding: 1.8rem;
+    border: 1px solid rgba(184,155,106,0.2);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pillar:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .pillar-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .pillar-title {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .pillar-desc {
+    font-size: 0.75rem; font-weight: 300; color: rgba(245,240,232,0.5);
+    line-height: 1.8;
+  }
+
+  /* ─── EVENTS GRID ─── */
+  .events-section { background: var(--off-white); padding: 7rem 4rem; }
+  .events-header { margin-bottom: 4rem; }
+
+  .category-filter {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem;
+  }
+  .filter-btn {
+    font-size: 0.6rem; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 0.55rem 1.4rem;
+    border: 1px solid rgba(184,155,106,0.35); background: transparent;
+    color: var(--warm-gray); cursor: pointer; transition: all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--charcoal); color: var(--gold); border-color: var(--charcoal);
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(184,155,106,0.15);
+    margin-top: 3rem;
+  }
+  .event-card {
+    background: var(--off-white);
+    padding: 2.5rem;
+    transition: background 0.35s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .event-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .event-card:hover::before { transform: scaleX(1); }
+  .event-card:hover { background: #f0ebe0; }
+
+  .card-category {
+    font-size: 0.55rem; font-weight: 500; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; line-height: 1.2;
+    color: var(--charcoal); margin-bottom: 0.8rem;
+  }
+  .card-location {
+    font-size: 0.65rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--warm-gray); margin-bottom: 1rem;
+  }
+  .card-desc {
+    font-size: 0.75rem; font-weight: 300; color: var(--warm-gray);
+    line-height: 1.85;
+  }
+  .card-num {
+    position: absolute; top: 2rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem; color: rgba(184,155,106,0.3); font-weight: 300;
+  }
+
+  /* Featured card */
+  .event-card.featured {
+    grid-column: span 2;
+    background: var(--charcoal);
+  }
+  .event-card.featured:hover { background: #35322e; }
+  .event-card.featured .card-title { color: var(--cream); font-size: 2rem; }
+  .event-card.featured .card-desc { color: rgba(245,240,232,0.55); }
+  .event-card.featured .card-location { color: rgba(245,240,232,0.4); }
+  .event-card.featured .card-num { color: rgba(184,155,106,0.2); }
+
+  /* ─── CAPABILITIES ─── */
+  .capabilities {
+    background: var(--cream);
+    display: grid; grid-template-columns: 360px 1fr; gap: 8rem;
+    align-items: start;
+  }
+  .cap-sticky { position: sticky; top: 6rem; }
+  .cap-list { margin-top: 4rem; }
+  .cap-item {
+    padding: 2rem 0;
+    border-top: 1px solid rgba(184,155,106,0.25);
+    display: grid; grid-template-columns: 40px 1fr; gap: 1.5rem;
+    align-items: start;
+  }
+  .cap-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; color: var(--gold); font-weight: 400; padding-top: 0.1rem;
+  }
+  .cap-title {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--charcoal); margin-bottom: 0.7rem;
+  }
+  .cap-desc {
+    font-size: 0.78rem; font-weight: 300; color: var(--warm-gray); line-height: 1.9;
+  }
+
+  /* ─── BRANDS ─── */
+  .brands-section { background: var(--ink); padding: 6rem 4rem; }
+  .brands-section .section-heading { color: var(--cream); }
+  .brands-section .section-label { color: var(--gold); }
+  .brands-marquee-wrap { overflow: hidden; margin-top: 4rem; }
+  .brands-marquee {
+    display: flex; gap: 4rem; white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  .brand-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; letter-spacing: 0.06em;
+    color: rgba(245,240,232,0.25); text-transform: uppercase;
+    transition: color 0.3s;
+    flex-shrink: 0;
+  }
+  .brand-item:hover { color: var(--gold-light); }
+  .brand-sep {
+    color: var(--gold); font-size: 0.5rem; margin: auto 0; flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    padding: 5rem 4rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    border-top: 1px solid rgba(184,155,106,0.15);
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--cream);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .footer-brand em { font-style: italic; color: var(--gold-light); }
+  .footer-tagline {
+    font-size: 0.72rem; font-weight: 300; color: rgba(245,240,232,0.4);
+    letter-spacing: 0.08em; line-height: 1.8;
+  }
+  .footer-right { display: flex; flex-direction: column; justify-content: space-between; }
+  .footer-contact-label {
+    font-size: 0.55rem; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+  }
+  .footer-contact-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; color: var(--cream);
+    font-style: italic;
+  }
+  .footer-bottom {
+    grid-column: 1 / -1;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; border-top: 1px solid rgba(184,155,106,0.12);
+  }
+  .footer-copy {
+    font-size: 0.62rem; font-weight: 300; letter-spacing: 0.12em;
+    color: rgba(245,240,232,0.3);
+  }
+  .footer-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: rgba(184,155,106,0.3);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.4rem 2rem; }
+    nav.scrolled { padding: 0.9rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left, .hero-right { padding: 4rem 2rem 3rem; }
+    .about, .capabilities { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    section { padding: 5rem 2rem; }
+    .events-section { padding: 5rem 2rem; }
+    .events-grid { grid-template-columns: 1fr; }
+    .event-card.featured { grid-column: span 1; }
+    footer { grid-template-columns: 1fr; padding: 4rem 2rem 2rem; }
+    .pillars { grid-template-columns: 1fr; }
+    .brands-section { padding: 5rem 2rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Chrystel Anne Clasicas</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#events">Portfolio</a>
+    <a href="#capabilities">Expertise</a>
+    <a href="#brands">Brands</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Luxury Event Portfolio · 2026</div>
+    <h1 class="hero-name">Chrystel<br><em>Anne</em><br>Clasicas</h1>
+    <p class="hero-title">Senior Event Producer &amp; Creative Strategist</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Crafting immersive luxury experiences for the world's most prestigious brands — from runway to ribbon-cutting.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="reveal">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Luxury Events Delivered</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Continents Activated</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Global Maison Clients</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+    </div>
+    <div class="hero-expertise reveal">
+      <div class="expertise-title">Specialisations</div>
+      <ul class="expertise-list">
+        <li>Luxury Brand Activations</li>
+        <li>Fashion Week Productions</li>
+        <li>Boutique Openings &amp; Launches</li>
+        <li>Intimate Dinner Experiences</li>
+        <li>Real Estate Property Reveals</li>
+        <li>Cross-functional Team Leadership</li>
+      </ul>
+    </div>
+    <div class="hero-corner">CA</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-label reveal">The Creative Force</div>
+    <h2 class="section-heading reveal">Where Strategy<br>Meets <em>Artistry</em></h2>
+    <p class="about-body reveal">
+      Chrystel Anne Clasicas is a seasoned luxury event producer whose work spans the globe's most prestigious fashion weeks, maison boutique openings, and high-profile brand activations. With a meticulous eye for detail and a commanding approach to on-ground execution, she transforms a client's vision into experiences that linger long after the last guest has departed.
+    </p>
+    <p class="about-body reveal" style="margin-top:1rem;">
+      Having produced events across New York, Paris, Dubai, Bahrain, KSA, and the Philippines for houses including Chanel, Cartier, Van Cleef &amp; Arpels, YSL, and Tom Ford, she brings an international sensibility to every brief — pairing conceptual rigour with flawless production.
+    </p>
+  </div>
+  <div class="pillars reveal">
+    <div class="pillar">
+      <div class="pillar-icon">✦</div>
+      <div class="pillar-title">Strategic Vision</div>
+      <div class="pillar-desc">End-to-end strategic planning — from initial concept through moodboards and production briefs — ensuring every touchpoint aligns with brand DNA.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">◈</div>
+      <div class="pillar-title">Creative Direction</div>
+      <div class="pillar-desc">Conceptualising immersive event environments and translating mood and narrative into tangible, memorable guest experiences.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">⬡</div>
+      <div class="pillar-title">Team Leadership</div>
+      <div class="pillar-desc">Mentoring interns and motivating cross-functional teams to perform at their peak — from internal creatives to external supplier networks.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">◇</div>
+      <div class="pillar-title">On-Ground Mastery</div>
+      <div class="pillar-desc">Supervising ingress, show flow, and live event management to ensure flawless, seamless execution every time the curtain rises.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<div class="events-section" id="events">
+  <div class="events-header">
+    <div class="section-label reveal">Selected Works</div>
+    <h2 class="section-heading reveal">Event <em>Portfolio</em></h2>
+    <p class="section-sub reveal">A curated selection of luxury productions spanning fashion, hospitality, real estate, and haute brand experiences across the globe.</p>
+    <div class="category-filter reveal">
+      <button class="filter-btn active">All Events</button>
+      <button class="filter-btn">Fashion Week</button>
+      <button class="filter-btn">Boutique Openings</button>
+      <button class="filter-btn">Product Launches</button>
+      <button class="filter-btn">Intimate Dinners</button>
+      <button class="filter-btn">Real Estate</button>
+    </div>
+  </div>
+
+  <div class="events-grid reveal">
+
+    <!-- Featured -->
+    <div class="event-card featured">
+      <span class="card-num">01</span>
+      <div class="card-category">Fashion Week</div>
+      <div class="card-title">New York &amp; Paris Fashion Week</div>
+      <div class="card-location">New York · Paris</div>
+      <div class="card-desc">Full-scale runway production and model styling coordination across two of the world's most prestigious fashion weeks. Responsibilities spanned set conceptualisation, backstage management, ingress supervision, and real-time show flow direction — ensuring every look hit the runway with precision and impact.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">02</span>
+      <div class="card-category">Boutique Opening</div>
+      <div class="card-title">Chanel Bahrain</div>
+      <div class="card-location">Bahrain</div>
+      <div class="card-desc">Boutique inauguration experience for the iconic French maison — curating every spatial and sensory detail from store staging to guest flow.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">03</span>
+      <div class="card-category">Boutique Opening</div>
+      <div class="card-title">Cartier KSA</div>
+      <div class="card-location">Saudi Arabia</div>
+      <div class="card-desc">Ribbon-cutting ceremony and VIP boutique launch for Cartier in the Kingdom of Saudi Arabia, with bespoke guest programming and brand-aligned décor production.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">04</span>
+      <div class="card-category">Boutique Opening</div>
+      <div class="card-title">Aquazzura</div>
+      <div class="card-location">Middle East</div>
+      <div class="card-desc">Boutique opening activation celebrating the Italian luxury footwear label — guest experience design, supplier management, and day-of coordination.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">05</span>
+      <div class="card-category">Product Launch</div>
+      <div class="card-title">Van Cleef &amp; Arpels</div>
+      <div class="card-location">KSA &amp; UAE</div>
+      <div class="card-desc">Multi-territory product activation for the storied Parisian jewellery house — intimate styling moments, tablescape curation, live musical performance coordination, and model dressing.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">06</span>
+      <div class="card-category">Product Launch</div>
+      <div class="card-title">MaxMara</div>
+      <div class="card-location">Southeast Asia</div>
+      <div class="card-desc">Exclusive pop-up experience for MaxMara's Teddy Ten campaign — brand-immersive spatial design, styling presentation, live violin performance, and influencer guest management.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">07</span>
+      <div class="card-category">Product Launch</div>
+      <div class="card-title">Valentino &amp; Prada</div>
+      <div class="card-location">International</div>
+      <div class="card-desc">High-profile product launch events for two of fashion's most revered houses — from concept moodboard through to full production build and live-day oversight.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">08</span>
+      <div class="card-category">Intimate Dinner</div>
+      <div class="card-title">Tom Ford Dinner Launch</div>
+      <div class="card-location">Middle East</div>
+      <div class="card-desc">Dramatic al-fresco candlelit dinner launch for Tom Ford — long-table production, dramatic lighting architecture, stage set construction, and immersive brand storytelling.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">09</span>
+      <div class="card-category">Intimate Dinner</div>
+      <div class="card-title">YSL Beauté Dinner</div>
+      <div class="card-location">Saudi Arabia</div>
+      <div class="card-desc">Moody, candlelit dinner launch event for Yves Saint Laurent Beauté — venue transformation, bespoke tablescape design, and curated brand activation.</div>
+    </div>
+
+    <div class="event-card featured">
+      <span class="card-num">10</span>
+      <div class="card-category">Brand Collaboration · Intimate Dinner</div>
+      <div class="card-title">Christofle × Roland Garros</div>
+      <div class="card-location">Paris</div>
+      <div class="card-desc">An extraordinary brand collision — translating the drama of clay-court tennis into an intimate Christofle dining experience. Full venue conceptualisation transformed a glass-roofed conservatory into a Roland Garros-inspired world complete with a tennis court floor installation, silver tablescape, and bespoke floral design. Managed end-to-end production from moodboard through live execution.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">11</span>
+      <div class="card-category">Brand Collaboration</div>
+      <div class="card-title">Tanagra × Cire Trudon</div>
+      <div class="card-location">Middle East</div>
+      <div class="card-desc">Atmospheric brand collaboration dinner merging Tanagra's curated homeware world with Cire Trudon's centuries-old candlemaking heritage — gothic floral tablescape and candlelit sensory environment.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">12</span>
+      <div class="card-category">Brand Collaboration</div>
+      <div class="card-title">TOD's × Rahul Mishra</div>
+      <div class="card-location">International</div>
+      <div class="card-desc">In-store designer collaboration event for TOD's luxury boutique — press and VIP guest management, artisan demonstration staging, and retail space transformation.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">13</span>
+      <div class="card-category">Brand Collaboration</div>
+      <div class="card-title">Etro × The Address Hotel</div>
+      <div class="card-location">Bahrain</div>
+      <div class="card-desc">Hotel-brand partnership activation bringing Etro's signature paisley world to life across the five-star property — branded table settings, gifting, and immersive brand touchpoints.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">14</span>
+      <div class="card-category">Real Estate Launch</div>
+      <div class="card-title">Dubai Harbour Residences</div>
+      <div class="card-location">Dubai, UAE</div>
+      <div class="card-desc">Waterfront property reveal event — nautical-inspired event design, sunset activation, musical entertainment, and premium guest experience against the Dubai Marina skyline.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">15</span>
+      <div class="card-category">Real Estate Launch</div>
+      <div class="card-title">Baccarat Residences</div>
+      <div class="card-location">International</div>
+      <div class="card-desc">Ultra-luxury residential launch for the legendary crystal house — showroom staging with deep crimson florals, crystal glassware moments, and intimate VIP property tours.</div>
+    </div>
+
+    <div class="event-card">
+      <span class="card-num">16</span>
+      <div class="card-category">Intimate Celebration</div>
+      <div class="card-title">Wedding Proposal, Cebu</div>
+      <div class="card-location">Cebu, Philippines</div>
+      <div class="card-desc">Once-in-a-lifetime proposal experience — floral landscape design, fairy-light installation, architectural illumination, and custom marquee letter production across a stunning Cebu venue.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<section class="capabilities" id="capabilities">
+  <div class="cap-sticky">
+    <div class="section-label reveal">How I Work</div>
+    <h2 class="section-heading reveal">Full-Spectrum<br><em>Event Mastery</em></h2>
+    <p class="section-sub reveal">From the first spark of an idea to the final guest departure — every phase handled with precision, creativity, and unwavering standards.</p>
+  </div>
+  <div class="cap-list">
+    <div class="cap-item reveal">
+      <div class="cap-num">01</div>
+      <div>
+        <div class="cap-title">Strategic Planning &amp; Concept Development</div>
+        <div class="cap-desc">Every event begins with a rigorous strategic planning phase — defining objectives, audience, brand alignment, and narrative arc. I develop comprehensive moodboards and concept decks that translate a client's vision into a tangible, immersive direction, ensuring every design and experiential choice serves a clear purpose.</div>
+      </div>
+    </div>
+    <div class="cap-item reveal">
+      <div class="cap-num">02</div>
+      <div>
+        <div class="cap-title">Creative Moodboarding &amp; Ideation</div>
+        <div class="cap-desc">I conceptualise original ideas for each client brief, crafting detailed moodboards that capture atmosphere, colour story, spatial flow, and sensory experience. Each deck is built to inspire confidence and clarity — ensuring a seamless journey from approval to execution.</div>
+      </div>
+    </div>
+    <div class="cap-item reveal">
+      <div class="cap-num">03</div>
+      <div>
+        <div class="cap-title">Production &amp; Set Construction</div>
+        <div class="cap-desc">Working hand-in-hand with internal production partners, I oversee the conceptualisation and physical build of event sets and environmental installations — all calibrated to precise brand guidelines and the highest standards of luxury finish.</div>
+      </div>
+    </div>
+    <div class="cap-item reveal">
+      <div class="cap-num">04</div>
+      <div>
+        <div class="cap-title">Supplier &amp; Vendor Management</div>
+        <div class="cap-desc">I manage comprehensive networks of external suppliers — from floral artisans and lighting specialists to AV engineers and caterers — coordinating timelines, briefs, and quality control to ensure every element arrives perfectly on spec.</div>
+      </div>
+    </div>
+    <div class="cap-item reveal">
+      <div class="cap-num">05</div>
+      <div>
+        <div class="cap-title">Team Leadership &amp; Mentorship</div>
+        <div class="cap-desc">Building and elevating high-performing teams is central to my practice. I mentor interns, coach junior producers, and foster a collaborative cross-functional environment that brings out the best in every team member — from creative to logistics.</div>
+      </div>
+    </div>
+    <div class="cap-item reveal">
+      <div class="cap-num">06</div>
+      <div>
+        <div class="cap-title">On-Ground Supervision &amp; Show Management</div>
+        <div class="cap-desc">I am present for every ingress, tech rehearsal, and live moment — supervising show flow, managing real-time challenges, and ensuring that each event unfolds exactly as envisioned. Nothing is left to chance when the doors open.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-section" id="brands">
+  <div class="section-label reveal">Trusted By</div>
+  <h2 class="section-heading reveal" style="color:var(--cream);">The World's<br><em>Leading Maisons</em></h2>
+  <div class="brands-marquee-wrap" style="margin-top:4rem;">
+    <div class="brands-marquee">
+      <span class="brand-item">Chanel</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Cartier</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Van Cleef &amp; Arpels</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Valentino</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Prada</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Tom Ford</span><span class="brand-sep">◆</span>
+      <span class="brand-item">YSL Beauté</span><span class="brand-sep">◆</span>
+      <span class="brand-item">MaxMara</span><span class="brand-sep">◆</span>
+      <span class="brand-item">TOD's</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Christofle</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Aquazzura</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Etro</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Baccarat</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Cire Trudon</span><span class="brand-sep">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="brand-item">Chanel</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Cartier</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Van Cleef &amp; Arpels</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Valentino</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Prada</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Tom Ford</span><span class="brand-sep">◆</span>
+      <span class="brand-item">YSL Beauté</span><span class="brand-sep">◆</span>
+      <span class="brand-item">MaxMara</span><span class="brand-sep">◆</span>
+      <span class="brand-item">TOD's</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Christofle</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Aquazzura</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Etro</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Baccarat</span><span class="brand-sep">◆</span>
+      <span class="brand-item">Cire Trudon</span><span class="brand-sep">◆</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div>
+    <div class="footer-brand">Chrystel Anne<br><em>Clasicas</em></div>
+    <p class="footer-tagline">Senior Event Producer &amp; Creative Strategist<br>Luxury Brand Experiences · Global</p>
+  </div>
+  <div class="footer-right">
+    <div>
+      <div class="footer-contact-label">Open for Collaboration</div>
+      <div class="footer-contact-text">Let's create something extraordinary.</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Chrystel Anne Clasicas · All Rights Reserved</div>
+    <div class="footer-monogram">CA</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80 * (i % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Filter buttons (visual only)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
